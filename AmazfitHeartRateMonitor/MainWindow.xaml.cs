@@ -36,7 +36,8 @@ namespace AmazfitHeartRateMonitor
         // 数据成员
         private DateTime _lastUpdate = DateTime.Now;
         private int _currentHeartRate = 0;
-        private List<int> _heartRateHistory = [];
+        // C# 15：集合表达式参数，按统计窗口峰值（100 + 临时写入 1 条）预分配容量
+        private List<int> _heartRateHistory = [with(capacity: 101)];
         private readonly DispatcherTimer _updateTimer = new();
 
         // Web服务器相关
